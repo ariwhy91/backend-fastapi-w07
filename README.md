@@ -1,0 +1,78 @@
+# Backend FastAPI — Pengembangan Aplikasi Web
+
+Session 10 (Autentikasi JWT & Otorisasi Level Objek).
+
+## Cara mengambil source code di step tertentu
+
+Repo ini **tidak dipecah jadi banyak folder/branch per step**. Sebagai gantinya, setiap step praktikum yang sudah selesai ditandai dengan **tag**, sehingga kamu bisa mengambil kondisi source code persis di step manapun tanpa mengganggu riwayat keseluruhan.
+
+Daftar tag yang tersedia bisa dilihat di halaman **[Tags](../../tags)** repo ini.
+
+### Cara 1 — Download ZIP langsung (tanpa perlu tahu Git)
+
+1. Buka halaman **[Tags](../../tags)**
+2. Cari tag step yang kamu butuhkan (misal `step-07`)
+3. Klik **Download ZIP** (atau `tar.gz`) di sebelah tag tersebut
+4. Extract — isinya persis source code di akhir step itu, tidak tercampur step lain
+
+Cara lain yang sama mudahnya: buka `https://github.com/ariwhy91/backend-fastapi-w07/tree/step-07` (ganti `step-07` dengan tag yang dimau), lalu klik tombol hijau **Code → Download ZIP** di halaman tersebut.
+
+### Cara 2 — Clone + checkout (kalau sudah terbiasa Git)
+
+```bash
+git clone https://github.com/ariwhy91/backend-fastapi-w07.git
+cd backend-fastapi-w07
+git checkout step-07   # pindah ke kondisi step 7
+git checkout step-08   # pindah ke kondisi step 8
+```
+
+Dengan cara ini kamu bisa pindah-pindah antar step kapan saja tanpa download ulang, dan bisa membandingkan perubahan antar step dengan:
+
+```bash
+git diff step-07 step-08
+```
+
+## Daftar tag
+
+| Tag       | Kondisi di tag ini                                                                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup — celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan |
+| `step-08` | Celah BOLA di atas **sudah ditutup** — pengecekan kepemilikan objek + role admin ditambahkan                                                                          |
+
+_(tag untuk step berikutnya akan ditambahkan seiring materi berjalan)_
+
+## Menjalankan project
+
+Setiap tag adalah project FastAPI yang berdiri sendiri. Langkah umum menjalankannya:
+
+```bash
+python -m venv venv
+
+# Windows
+venv\Scripts\Activate.ps1
+# Linux/Mac
+source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Buat file `.env` di folder project (file ini sengaja tidak ikut di-commit ke repo, karena berisi kunci rahasia). Isinya minimal:
+
+```
+SECRET_KEY=ganti-dengan-string-acak-minimal-32-karakter
+```
+
+Pastikan PostgreSQL sudah berjalan (misalnya lewat Docker) dan koneksinya sesuai dengan yang dipakai di `database.py`, lalu jalankan migrasi dan seed data:
+
+```bash
+alembic upgrade head
+python seed.py
+```
+
+Terakhir, jalankan server:
+
+```bash
+uvicorn main:app --reload
+```
+
+Buka `http://127.0.0.1:8000/docs` untuk mencoba API lewat Swagger UI.
