@@ -1,4 +1,4 @@
-# Backend FastAPI — Pengembangan Aplikasi Web
+# Backend FastAPI â€” Pengembangan Aplikasi Web
 
 Session 10 (Autentikasi JWT & Otorisasi Level Objek).
 
@@ -8,16 +8,16 @@ Repo ini **tidak dipecah jadi banyak folder/branch per step**. Sebagai gantinya,
 
 Daftar tag yang tersedia bisa dilihat di halaman **[Tags](../../tags)** repo ini.
 
-### Cara 1 — Download ZIP langsung (tanpa perlu tahu Git)
+### Cara 1 â€” Download ZIP langsung (tanpa perlu tahu Git)
 
 1. Buka halaman **[Tags](../../tags)**
 2. Cari tag step yang kamu butuhkan (misal `step-07`)
 3. Klik **Download ZIP** (atau `tar.gz`) di sebelah tag tersebut
-4. Extract — isinya persis source code di akhir step itu, tidak tercampur step lain
+4. Extract â€” isinya persis source code di akhir step itu, tidak tercampur step lain
 
-Cara lain yang sama mudahnya: buka `https://github.com/ariwhy91/backend-fastapi-w07/tree/step-07` (ganti `step-07` dengan tag yang dimau), lalu klik tombol hijau **Code → Download ZIP** di halaman tersebut.
+Cara lain yang sama mudahnya: buka `https://github.com/ariwhy91/backend-fastapi-w07/tree/step-07` (ganti `step-07` dengan tag yang dimau), lalu klik tombol hijau **Code â†’ Download ZIP** di halaman tersebut.
 
-### Cara 2 — Clone + checkout (kalau sudah terbiasa Git)
+### Cara 2 â€” Clone + checkout (kalau sudah terbiasa Git)
 
 ```bash
 git clone https://github.com/ariwhy91/backend-fastapi-w07.git
@@ -36,8 +36,8 @@ git diff step-07 step-08
 
 | Tag       | Kondisi di tag ini                                                                                                                                                    |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup — celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan |
-| `step-08` | Celah BOLA di atas **sudah ditutup** — pengecekan kepemilikan objek + role admin ditambahkan                                                                          |
+| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup â€” celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan |
+| `step-08` | Celah BOLA di atas **sudah ditutup** â€” pengecekan kepemilikan objek + role admin ditambahkan                                                                          |
 
 _(tag untuk step berikutnya akan ditambahkan seiring materi berjalan)_
 
@@ -82,7 +82,7 @@ Buka `http://127.0.0.1:8000/docs` untuk mencoba API lewat Swagger UI.
 Tag `step-07` dan `step-08` masih memakai versi `requirements.txt` yang belum lengkap (dari sebelum Session 10 selesai). Kalau kamu checkout ke salah satu tag tersebut, `pip install -r requirements.txt` akan tetap JALAN tanpa error, tapi beberapa paket penting belum tercantum di situ, sehingga `uvicorn main:app --reload` akan gagal dengan `ModuleNotFoundError`. Tambahkan instalasi manual berikut setelah `pip install -r requirements.txt`:
 
 ```bash
-pip install sqlalchemy psycopg2-binary alembic bcrypt PyJWT slowapi python-multipart
+pip install sqlalchemy psycopg[binary] alembic bcrypt PyJWT slowapi python-multipart
 ```
 
 Tag `step-09` dan seterusnya sudah memakai `requirements.txt` yang lengkap, jadi tidak perlu langkah tambahan ini.
