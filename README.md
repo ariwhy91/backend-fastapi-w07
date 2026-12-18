@@ -1,4 +1,4 @@
-# Backend FastAPI â€” Pengembangan Aplikasi Web
+# Backend FastAPI -- Pengembangan Aplikasi Web
 
 Session 10 (Autentikasi JWT & Otorisasi Level Objek).
 
@@ -8,7 +8,7 @@ Repo ini **tidak dipecah jadi banyak folder/branch per step**. Sebagai gantinya,
 
 Daftar tag yang tersedia bisa dilihat di halaman **[Tags](../../tags)** repo ini.
 
-### Cara 1 â€” Download ZIP langsung (tanpa perlu tahu Git)
+### Cara 1 -- Download ZIP langsung (tanpa perlu tahu Git)
 
 1. Buka halaman **[Tags](../../tags)**
 2. Cari tag step yang kamu butuhkan (misal `step-07`)
@@ -17,7 +17,7 @@ Daftar tag yang tersedia bisa dilihat di halaman **[Tags](../../tags)** repo ini
 
 Cara lain yang sama mudahnya: buka `https://github.com/ariwhy91/backend-fastapi-w07/tree/step-07` (ganti `step-07` dengan tag yang dimau), lalu klik tombol hijau **Code â†’ Download ZIP** di halaman tersebut.
 
-### Cara 2 â€” Clone + checkout (kalau sudah terbiasa Git)
+### Cara 2 -- Clone + checkout (kalau sudah terbiasa Git)
 
 ```bash
 git clone https://github.com/ariwhy91/backend-fastapi-w07.git
@@ -34,10 +34,10 @@ git diff step-07 step-08
 
 ## Daftar tag
 
-| Tag       | Kondisi di tag ini                                                                                                                                                    |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup â€” celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan |
-| `step-08` | Celah BOLA di atas **sudah ditutup** â€” pengecekan kepemilikan objek + role admin ditambahkan                                                                          |
+| Tag       | Kondisi di tag ini                                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup -- celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan |
+| `step-08` | Celah BOLA di atas **sudah ditutup** â€” pengecekan kepemilikan objek + role admin ditambahkan                                                                         |
 
 _(tag untuk step berikutnya akan ditambahkan seiring materi berjalan)_
 
