@@ -22,3 +22,10 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user
+
+def require_admin(
+    saya: models.User = Depends(get_current_user),
+) -> models.User:
+    if saya.role != "admin":
+        raise HTTPException(status_code=403, detail="Khusus admin")
+    return saya
