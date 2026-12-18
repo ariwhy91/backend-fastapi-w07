@@ -79,16 +79,6 @@ Buka `http://127.0.0.1:8000/docs` untuk mencoba API lewat Swagger UI.
 
 ## Catatan Penting
 
-Tag \step-07\ dan \step-08\ masih memakai versi \equirements.txt\ yang belum lengkap (dari sebelum Session 10 selesai). Kalau kamu checkout ke salah satu tag tersebut, \pip install -r requirements.txt\ akan tetap JALAN tanpa error, tapi beberapa paket penting belum tercantum di situ, sehingga \uvicorn main:app --reload\ akan gagal dengan \ModuleNotFoundError\. Tambahkan instalasi manual berikut setelah \pip install -r requirements.txt\:
-
-\\\ash
-pip install sqlalchemy psycopg2-binary alembic bcrypt PyJWT slowapi python-multipart
-\\\
-
-Tag \step-09\ dan seterusnya sudah memakai \equirements.txt\ yang lengkap, jadi tidak perlu langkah tambahan ini.
-
-## Catatan Penting
-
 Tag `step-07` dan `step-08` masih memakai versi `requirements.txt` yang belum lengkap (dari sebelum Session 10 selesai). Kalau kamu checkout ke salah satu tag tersebut, `pip install -r requirements.txt` akan tetap JALAN tanpa error, tapi beberapa paket penting belum tercantum di situ, sehingga `uvicorn main:app --reload` akan gagal dengan `ModuleNotFoundError`. Tambahkan instalasi manual berikut setelah `pip install -r requirements.txt`:
 
 ```bash
