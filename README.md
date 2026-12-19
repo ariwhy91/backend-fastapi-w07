@@ -1,4 +1,4 @@
-# Backend FastAPI — Pengembangan Aplikasi Web
+# Backend FastAPI — Web Application Development
 
 Session 10 (Autentikasi JWT & Otorisasi Level Objek).
 
@@ -34,12 +34,13 @@ git diff step-07 step-08
 
 ## Daftar tag
 
-| Tag       | Kondisi di tag ini                                                                                                                                                                                                                                         |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup — celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan                                                                                      |
-| `step-08` | Celah BOLA di atas **sudah ditutup** — pengecekan kepemilikan objek + role admin ditambahkan                                                                                                                                                               |
-| `step-10` | Backend "rumah rentan" v0 (`v0.py`, `seed_v0.py`) ditambahkan — sandbox sengaja penuh celah untuk demo CSRF di Step 11 dan sebagai bahan diskusi kelas untuk celah lain (MD5, JWT secret hardcoded, dsb), tidak memengaruhi endpoint utama yang sudah aman |
-| `step-11` | Proteksi CSRF ditambahkan — login via cookie (`/auth/login-cookie`), `csrf_token`, endpoint `/saldo/kirim` yang wajib menyertakan header `X-CSRF-Token` untuk request yang berasal dari cookie                                                             |
+| Tag       | Kondisi di tag ini                                                                                                                                                                                                                                                                                                              |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup — celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan                                                                                                                                                           |
+| `step-08` | Celah BOLA di atas **sudah ditutup** — pengecekan kepemilikan objek + role admin ditambahkan                                                                                                                                                                                                                                    |
+| `step-10` | Backend "rumah rentan" v0 (`v0.py`, `seed_v0.py`) ditambahkan — sandbox sengaja penuh celah untuk demo CSRF di Step 11 dan sebagai bahan diskusi kelas untuk celah lain (MD5, JWT secret hardcoded, dsb), tidak memengaruhi endpoint utama yang sudah aman                                                                      |
+| `step-11` | Proteksi CSRF ditambahkan — login via cookie (`/auth/login-cookie`), `csrf_token`, endpoint `/saldo/kirim` yang wajib menyertakan header `X-CSRF-Token` untuk request yang berasal dari cookie                                                                                                                                  |
+| `step-12` | Tiga celah terakhir ditutup — skema `UserPublik` dipakai di `GET /users` dan `GET /users/{user_id}` supaya `saldo`/`role` tidak lagi bocor ke user lain, endpoint `/users-dengan-pesanan` dikunci admin-only, dan rate limiting (10/menit) ditambahkan pada `/auth/login` serta `/auth/login-cookie` untuk mencegah brute force |
 
 _(Catatan: tidak ada tag `step-09` di repo backend ini — Step 9 modul murni perubahan di sisi frontend `dashboard-vues5`, backend tidak berubah di step itu)_
 
