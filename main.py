@@ -1,6 +1,6 @@
 from typing import Optional 
   
-from fastapi import Depends, FastAPI, HTTPException 
+from fastapi import Depends, FastAPI, Form, HTTPException 
 from fastapi.middleware.cors import CORSMiddleware 
 from sqlalchemy import or_, select, text 
 from sqlalchemy.orm import Session, selectinload 
@@ -8,8 +8,10 @@ from sqlalchemy.orm import Session, selectinload
 import auth 
 import models 
 import schemas 
+import v0 
 from database import get_db 
 from deps import get_current_user, require_admin 
+
   
 app = FastAPI( 
     title="Backend Dashboard Pengguna", 
@@ -27,7 +29,8 @@ app.add_middleware(
     allow_headers=["*"], 
 ) 
   
-app.include_router(auth.router) 
+app.include_router(auth.router)
+app.include_router(v0.router) 
   
   
 @app.get("/", tags=["Root"]) 
@@ -173,3 +176,28 @@ def users_dengan_pesanan(db: Session = Depends(get_db)):
         selectinload(models.User.orders) 
     ) 
     return db.scalars(stmt).all() 
+
+@app.post( 
+    "/saldo/kirim", response_model=schemas.UserRead, tags=["Saldo"] 
+) 
+def kirim_saldo( 
+    ke_username: str = Form(), 
+    jumlah: int = Form(gt=0), 
+    saya: models.User = Depends(get_current_user), 
+    db: Session = Depends(get_db), 
+): 
+    stmt = select(models.User).where( 
+        models.User.username == ke_username 
+    ) 
+    penerima = db.scalars(stmt).first() 
+    if penerima is None or penerima.id == saya.id: 
+        raise HTTPException( 
+            status_code=404, detail="Penerima tidak ditemukan" 
+        ) 
+    if saya.saldo < jumlah: 
+        raise HTTPException(status_code=400, detail="Saldo tidak cukup") 
+    saya.saldo -= jumlah 
+    penerima.saldo += jumlah 
+    db.commit() 
+    db.refresh(saya) 
+    return saya 

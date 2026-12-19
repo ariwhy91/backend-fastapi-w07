@@ -1,11 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+import secrets
 import models
 import schemas
+from config import TOKEN_MENIT 
 from database import get_db
 from security import buat_token, hash_password, verify_password
 
@@ -57,3 +59,31 @@ def login(
 ):
     user = cek_kredensial(db, form.username, form.password)
     return schemas.TokenOut(access_token=buat_token(user.id))
+
+@router.post("/login-cookie") 
+def login_cookie( 
+    response: Response, 
+    form: OAuth2PasswordRequestForm = Depends(), 
+    db: Session = Depends(get_db), 
+): 
+    user = cek_kredensial(db, form.username, form.password) 
+    csrf = secrets.token_hex(16) 
+    umur = TOKEN_MENIT * 60 
+    response.set_cookie( 
+        "access_token", 
+        buat_token(user.id), 
+        httponly=True, 
+        samesite="lax", 
+        max_age=umur, 
+    ) 
+    response.set_cookie( 
+        "csrf_token", csrf, httponly=False, samesite="lax", max_age=umur 
+    ) 
+    return {"csrf_token": csrf} 
+  
+  
+@router.post("/logout") 
+def logout(response: Response): 
+    response.delete_cookie("access_token") 
+    response.delete_cookie("csrf_token") 
+    return {"pesan": "Anda sudah keluar"} 
