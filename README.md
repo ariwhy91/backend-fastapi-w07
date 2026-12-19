@@ -1,4 +1,4 @@
-# Backend FastAPI -- Pengembangan Aplikasi Web
+# Backend FastAPI — Pengembangan Aplikasi Web
 
 Session 10 (Autentikasi JWT & Otorisasi Level Objek).
 
@@ -8,16 +8,16 @@ Repo ini **tidak dipecah jadi banyak folder/branch per step**. Sebagai gantinya,
 
 Daftar tag yang tersedia bisa dilihat di halaman **[Tags](../../tags)** repo ini.
 
-### Cara 1 -- Download ZIP langsung (tanpa perlu tahu Git)
+### Cara 1 — Download ZIP langsung (tanpa perlu tahu Git)
 
 1. Buka halaman **[Tags](../../tags)**
 2. Cari tag step yang kamu butuhkan (misal `step-07`)
 3. Klik **Download ZIP** (atau `tar.gz`) di sebelah tag tersebut
-4. Extract â€” isinya persis source code di akhir step itu, tidak tercampur step lain
+4. Extract — isinya persis source code di akhir step itu, tidak tercampur step lain
 
-Cara lain yang sama mudahnya: buka `https://github.com/ariwhy91/backend-fastapi-w07/tree/step-07` (ganti `step-07` dengan tag yang dimau), lalu klik tombol hijau **Code â†’ Download ZIP** di halaman tersebut.
+Cara lain yang sama mudahnya: buka `https://github.com/ariwhy91/backend-fastapi-w07/tree/step-07` (ganti `step-07` dengan tag yang dimau), lalu klik tombol hijau **Code → Download ZIP** di halaman tersebut.
 
-### Cara 2 -- Clone + checkout (kalau sudah terbiasa Git)
+### Cara 2 — Clone + checkout (kalau sudah terbiasa Git)
 
 ```bash
 git clone https://github.com/ariwhy91/backend-fastapi-w07.git
@@ -34,10 +34,14 @@ git diff step-07 step-08
 
 ## Daftar tag
 
-| Tag       | Kondisi di tag ini                                                                                                                                                     |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup -- celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan |
-| `step-08` | Celah BOLA di atas **sudah ditutup** â€” pengecekan kepemilikan objek + role admin ditambahkan                                                                         |
+| Tag       | Kondisi di tag ini                                                                                                                                                                             |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `step-07` | Setup project, JWT auth (register/login), otorisasi objek **belum** ditutup — celah BOLA (Broken Object Level Authorization) masih terbuka, cocok untuk demo serangan                          |
+| `step-08` | Celah BOLA di atas **sudah ditutup** — pengecekan kepemilikan objek + role admin ditambahkan                                                                                                   |
+| `step-10` | Backend "rumah rentan" v0 (`v0.py`, `seed_v0.py`) ditambahkan — sandbox sengaja penuh celah untuk latihan break-in round (Step 12), tidak memengaruhi endpoint utama yang sudah aman           |
+| `step-11` | Proteksi CSRF ditambahkan — login via cookie (`/auth/login-cookie`), `csrf_token`, endpoint `/saldo/kirim` yang wajib menyertakan header `X-CSRF-Token` untuk request yang berasal dari cookie |
+
+_(Catatan: tidak ada tag `step-09` di repo backend ini — Step 9 modul murni perubahan di sisi frontend `dashboard-vues5`, backend tidak berubah di step itu)_
 
 _(tag untuk step berikutnya akan ditambahkan seiring materi berjalan)_
 
