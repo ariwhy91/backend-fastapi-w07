@@ -21,7 +21,13 @@ class RegisterIn(BaseModel):
 class TokenOut(BaseModel): 
     access_token: str 
     token_type: str = "bearer" 
-  
+
+class UserPublik(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    username: str
+    email: str
   
 class UserRead(BaseModel): 
     model_config = ConfigDict(from_attributes=True) 

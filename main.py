@@ -4,13 +4,16 @@ from fastapi import Depends, FastAPI, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware 
 from sqlalchemy import or_, select, text 
 from sqlalchemy.orm import Session, selectinload 
-  
+from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
+
 import auth 
 import models 
 import schemas 
 import v0 
 from database import get_db 
 from deps import get_current_user, require_admin 
+from limiter import limiter
 
   
 app = FastAPI( 
@@ -21,7 +24,12 @@ app = FastAPI(
     ), 
     version="3.0.0", 
 ) 
-  
+
+app.state.limiter = limiter
+app.add_exception_handler(
+RateLimitExceeded, _rate_limit_exceeded_handler
+)
+
 app.add_middleware( 
     CORSMiddleware, 
     allow_origins=["http://localhost:5173"], 
@@ -43,7 +51,7 @@ def profil_saya(saya: models.User = Depends(get_current_user)):
     return saya 
   
   
-@app.get("/users", response_model=list[schemas.UserRead], tags=["Users"]) 
+@app.get("/users", response_model=list[schemas.UserPublik], tags=["Users"]) 
 def baca_semua_pengguna( 
     q: Optional[str] = None, 
     saya: models.User = Depends(get_current_user), 
@@ -62,7 +70,7 @@ def baca_semua_pengguna(
   
   
 @app.get( 
-    "/users/{user_id}", response_model=schemas.UserRead, tags=["Users"] 
+    "/users/{user_id}", response_model=schemas.UserPublik, tags=["Users"] 
 ) 
 def baca_satu_pengguna( 
     user_id: int, 
@@ -171,7 +179,10 @@ def pesanan_milik_pengguna(
     response_model=list[schemas.UserWithOrders], 
     tags=["Users"], 
 ) 
-def users_dengan_pesanan(db: Session = Depends(get_db)): 
+def users_dengan_pesanan(
+    admin: models.User = Depends(require_admin),
+    db: Session = Depends(get_db),
+    ): 
     stmt = select(models.User).options( 
         selectinload(models.User.orders) 
     ) 

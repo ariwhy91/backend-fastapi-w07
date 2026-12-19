@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -9,7 +9,9 @@ import models
 import schemas
 from config import TOKEN_MENIT 
 from database import get_db
+from limiter import limiter
 from security import buat_token, hash_password, verify_password
+
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
@@ -52,8 +54,11 @@ def register(data: schemas.RegisterIn, db: Session = Depends(get_db)):
     return user
 
 
+
 @router.post("/login", response_model=schemas.TokenOut)
+@limiter.limit("10/minute")
 def login(
+    request: Request,
     form: OAuth2PasswordRequestForm = Depends(),
     db: Session = Depends(get_db),
 ):
@@ -61,7 +66,9 @@ def login(
     return schemas.TokenOut(access_token=buat_token(user.id))
 
 @router.post("/login-cookie") 
+@limiter.limit("10/minute")
 def login_cookie( 
+    request: Request,
     response: Response, 
     form: OAuth2PasswordRequestForm = Depends(), 
     db: Session = Depends(get_db), 
